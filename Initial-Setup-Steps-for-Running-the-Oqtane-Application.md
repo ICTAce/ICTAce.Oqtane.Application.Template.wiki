@@ -26,3 +26,19 @@ Follow these steps the first time you run the Oqtane application:
 8. **Verify Functionality**  
    Add some sample data to ensure everything is working correctly:  
    ![Sample Data](https://github.com/user-attachments/assets/85643787-c9aa-4242-aadc-7761c497d60a)
+
+9. **Sanitize `appsettings.json`**  
+   The installation process adds development-specific values to `appsettings.json`. These should **not** be committed to the codebase.  
+   Move them to **User Secrets** by right-clicking the **Server** project and selecting **Manage User Secrets**.
+
+   Transfer the following keys from `appsettings.json` to your `secrets.json` file:
+
+```json
+{
+  "Database:DefaultDBType": "Oqtane.Database.SqlServer.SqlServerDatabase, Oqtane.Server",
+  "ConnectionStrings:DefaultConnection": "Data Source=(LocalDb)\\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\\Oqtane-202511101115.mdf;Initial Catalog=Oqtane-202511101115;Integrated Security=SSPI;Encrypt=false;",
+  "InstallationId": "29529288-5f9b-4f24-a635-fa6582777fdc",
+  "InstallationVersion": "6.2.1",
+  "InstallationDate": "202511101117"
+}
+```
