@@ -1,5 +1,3 @@
-# Initial Setup Steps for Running the Oqtane Application
-
 Follow these steps the first time you run the Oqtane application:
 
 1. **Run the Server Project**  
